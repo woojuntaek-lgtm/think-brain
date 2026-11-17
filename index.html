@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7ec">
+<title>뇌 성 기억 탐험</title>
+<meta name="description" content="생각탐험대 시즌2 2화 부록 — 뇌 성과 기억 저장고, 카드 짝맞추기(그림·숫자·단어), 다섯 단어 순서 기억 대결, 사람과 AI의 기억 비교, 기억을 튼튼하게 하는 이야기 만들기, 세 나라 인사, 생각 팡팡 퀴즈. 어린이와 보호자가 함께 쓰는 놀이 앱">
+<style>
+:root{--bg:#fff7ec;--card:#ffffff;--ink:#3b3350;--mut:#857b98;--line:#efe2d0;--pink:#ff8fab;--sky:#6cc4ff;--mint:#5fd3a6;--sun:#ffc94d;--lav:#b59cff;--org:#ff9f5a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:1.4rem;margin:6px 0 0;text-align:center;color:#5b3fb3}
+h1 small{display:block;font-size:.82rem;color:var(--mut);font-weight:500}
+.tabs{display:flex;gap:5px;margin:12px 0;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:5}
+.tabs button{flex:1;padding:10px 2px;border:2px solid var(--line);background:#fff;color:var(--mut);border-radius:16px;font-size:.86rem;font-weight:700}
+.tabs button.on{background:#5b3fb3;color:#fff;border-color:#5b3fb3}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 3px 0 #f1e4d2}
+h2{font-size:1.1rem;margin:0 0 8px}
+.note{font-size:.92rem;color:var(--mut);margin:6px 0 0}
+.btn{padding:12px 16px;border-radius:16px;border:0;background:#5b3fb3;color:#fff;font-weight:800;font-size:1rem}
+.btn.sec{background:#f3edff;color:#5b3fb3}
+.btn.sm{padding:8px 12px;font-size:.9rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row+.row{margin-top:8px}
+.pill{padding:9px 13px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:.95rem;font-weight:700}
+.pill.on{border-color:#5b3fb3;background:#f3edff;color:#5b3fb3}
+canvas{display:block;width:100%;border-radius:18px;margin-top:10px;touch-action:manipulation}
+input[type=text]{flex:1;min-width:0;padding:12px;border-radius:14px;border:2px solid var(--line);background:#fffdf9;color:var(--ink);font-size:1rem}
+.say{background:#f3edff;border-radius:16px;padding:12px 14px;margin-top:10px;font-size:1rem}
+.big{font-size:1.15rem;font-weight:800}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.gr button{border:2px solid var(--line);background:#fffdf9;border-radius:18px;padding:10px 6px;text-align:center;color:var(--ink)}
+.gr button b{display:block;font-size:1.05rem}
+.gr button span{font-size:.82rem;color:var(--mut)}
+.gr button.on{border-color:var(--org);background:#fff1e4}
+.gbig{text-align:center;padding:14px;border-radius:20px;background:linear-gradient(135deg,#fff1e4,#f3edff);margin-top:10px}
+.gbig .n{font-size:2rem;font-weight:900;color:#5b3fb3}
+.gbig .s{font-size:1.4rem;margin-top:2px}
+.chain{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.chain div{background:#fffdf9;border:2px dashed var(--line);border-radius:14px;padding:8px 10px;font-size:.98rem}
+.chain div b{color:#5b3fb3}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opts button{text-align:left;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:1rem;font-weight:700}
+.opts button.right{border-color:var(--mint);background:#e7fbf3}
+.opts button.wrong{border-color:var(--pink);background:#ffeef3}
+.res{margin-top:10px;border-radius:14px;padding:10px 12px;font-size:.98rem}
+.res.g{background:#e7fbf3}.res.y{background:#fff6dc}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3b3350;color:#fff;padding:10px 16px;border-radius:999px;font-size:.95rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+footer{text-align:center;color:var(--mut);font-size:.8rem;margin-top:18px}
+footer a{color:var(--mut)}
+.mini{font-size:.8rem;color:var(--mut)}
+.mg{display:grid;gap:8px;margin-top:10px}
+.mg button{aspect-ratio:1;border:0;border-radius:16px;font-size:1.8rem;font-weight:900;color:#5b3fb3;background:linear-gradient(135deg,#b59cff,#6cc4ff);box-shadow:0 3px 0 #8f78d8;transition:transform .15s}
+.mg button.up{background:#fff;border:3px solid #b59cff;box-shadow:none}
+.mg button.ok{background:#e7fbf3;border:3px solid #5fd3a6;box-shadow:none}
+.mg button.word{font-size:1rem}
+.orbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:30px}
+.orbs span{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#ffc94d 55%,#ff9f5a);box-shadow:0 0 10px #ffd98a;display:inline-block}
+.wds{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center}
+.wds span{padding:10px 14px;border-radius:14px;background:#fff1e4;font-size:1.15rem;font-weight:800}
+table.cmp{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}
+table.cmp th,table.cmp td{border:2px solid var(--line);padding:8px;text-align:center}
+table.cmp th{background:#f3edff;color:#5b3fb3}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🧠 뇌 성 기억 탐험<small>생각탐험대 시즌2 2화 · 기억과 상상 놀이</small></h1>
+<div class="tabs">
+  <button class="on" data-tab="t1">뇌 성</button>
+  <button data-tab="t2">짝맞추기</button>
+  <button data-tab="t3">AI와 대결</button>
+  <button data-tab="t4">기억 비법</button>
+</div>
+
+<section id="tab-t1">
+  <div class="card">
+    <h2>👋 오늘의 세계 인사</h2>
+    <div class="row" id="gr"></div>
+    <div id="grMsg"></div>
+  </div>
+  <div class="card">
+    <h2>🏰 반짝반짝 마을의 뇌 성</h2>
+    <p class="note" style="margin-top:0">생각하는 힘은 어디에서 나올까요? 문을 눌러 들어가 보세요. 성 안의 방을 하나씩 눌러 봐요.</p>
+    <canvas id="bcCv"></canvas>
+    <div id="bcMsg"></div>
+  </div>
+  <div class="card">
+    <h2>✨ 나의 기억 구슬</h2>
+    <p class="note" style="margin-top:0">짝을 맞추거나 단어를 기억할 때마다 기억 저장고에 구슬이 하나씩 생겨요.</p>
+    <div class="orbs" id="orbs"></div>
+  </div>
+</section>
+
+<section id="tab-t2" hidden>
+  <div class="card">
+    <h2>🃏 카드 짝맞추기</h2>
+    <p class="note" style="margin-top:0">두 장씩 뒤집어 같은 짝을 찾아요. 안 맞으면 다시 덮이니, 어디에 무엇이 있었는지 잘 기억해요!</p>
+    <div class="row" style="margin-top:8px"><button class="pill on" data-lv="pic">🍎 그림 (저학년)</button><button class="pill" data-lv="num">🔢 숫자 (고학년)</button><button class="pill" data-lv="word">📝 단어 (고학년)</button></div>
+    <div class="row"><button class="btn sec sm" id="mgNew">새 판 섞기</button><span class="mini" id="mgStat"></span></div>
+    <div class="mg" id="mg"></div>
+    <div id="mgMsg"></div>
+  </div>
+</section>
+
+<section id="tab-t3" hidden>
+  <div class="card">
+    <h2>🤖 다섯 단어 순서 기억 대결</h2>
+    <p class="note" style="margin-top:0">다섯 단어를 보고 외운 뒤, 순서대로 눌러요. "AI 기억"은 컴퓨터가 글자로 저장한 기억이에요.</p>
+    <div class="row" style="margin-top:8px"><button class="pill on" data-ws="book">수업 단어</button><button class="pill" data-ws="rand">새 단어</button></div>
+    <div class="row"><span class="mini">보는 시간</span><button class="pill" data-sec="8">8초</button><button class="pill on" data-sec="5">5초</button><button class="pill" data-sec="3">3초</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="wsGo">단어 보기 ▶</button></div>
+    <div id="wsStage"></div>
+  </div>
+  <div class="card">
+    <h2>🎤 수업에서 AI에게 이렇게 말해요</h2>
+    <div class="say">① "이 단어들을 순서대로 기억해 줘. <b id="wsSay1">사과, 별, 자동차, 우산, 나비</b>."<br>② 조금 뒤에 "방금 내가 말한 단어들을 순서대로 다시 말해 줄래?"</div>
+    <p class="note">AI는 꼭 <b>선생님이나 부모님과 함께</b>! AI도 완벽하지 않아요. 대화가 끝나면 잊어버리기도 하고, 가끔 틀리게 말하기도 해요.</p>
+  </div>
+</section>
+
+<section id="tab-t4" hidden>
+  <div class="card">
+    <h2>⚖️ 사람과 AI, 어떻게 기억할까?</h2>
+    <table class="cmp"><tr><th></th><th>🙂 사람</th><th>🤖 AI</th></tr>
+      <tr><td><b>무엇으로</b></td><td>이야기와 마음으로</td><td>글자와 숫자로</td></tr>
+      <tr><td><b>어떻게</b></td><td>반복하고, 이야기 만들고, 그림으로 떠올려요</td><td>순서대로 빠르게 저장하고 꺼내요</td></tr>
+      <tr><td><b>마음</b></td><td>기쁘고 슬픈 마음도 함께 기억해요</td><td>마음과 함께 기억하지 않아요</td></tr>
+      <tr><td><b>실수</b></td><td>가끔 깜빡 잊어요</td><td>대화가 끝나면 잊기도, 틀리게 말하기도 해요</td></tr>
+      <tr><td><b>같은 점</b></td><td colspan="2">둘 다 기억했다가 필요할 때 꺼내 써요</td></tr></table>
+  </div>
+  <div class="card">
+    <h2>💪 기억을 튼튼하게 하는 네 가지 비법</h2>
+    <div class="row"><button class="pill on" data-tip="0">① 반복하기</button><button class="pill" data-tip="1">② 이야기 만들기</button><button class="pill" data-tip="2">③ 그림 떠올리기</button><button class="pill" data-tip="3">④ 친구에게 설명</button></div>
+    <div id="tipBox"></div>
+  </div>
+  <div class="card">
+    <h2>📖 나만의 기억 이야기 만들기</h2>
+    <p class="note" style="margin-top:0">다섯 단어를 이어서 이야기를 만들어 봐요. 단어를 다 넣으면 별이 반짝여요. (이 기기에만 저장)</p>
+    <div class="wds" id="stWords"></div>
+    <div class="row" style="margin-top:8px"><input type="text" id="stIn" maxlength="120" placeholder="예: 사과를 든 별님이 자동차를 타고 가다가, 우산을 쓰고 나비를 만났어"></div>
+    <div class="row"><button class="btn sm" id="stAdd">이야기 저장</button></div>
+    <div id="stMsg"></div>
+    <div class="chain" id="stList"></div>
+  </div>
+  <div class="card">
+    <h2>🎉 생각 팡팡 퀴즈</h2>
+    <div id="qz"></div>
+  </div>
+  <div class="card">
+    <h2>📌 오늘의 정리 & 손놀이 미션</h2>
+    <div class="say">뇌 성을 탐험하고 기억 저장고의 기억 구슬을 만났어요. 카드 짝맞추기로 기억력을 키우고 AI와 기억 대결도 했어요. 사람과 AI는 기억하는 방법이 서로 달라요.</div>
+    <p class="note">💬 짝꿍에게: 오늘 가장 기억에 남는 순간은 무엇이었나요?</p>
+    <p class="note">🐱 손놀이 미션: 영상 설명란의 종이접기 영상을 보며 <b>보호자와 함께</b> 고양이 하트를 접어 봐요.</p>
+  </div>
+</section>
+
+<footer>© 2026 정필 수심명 · <a href="https://blog.naver.com/omyman" target="_blank" rel="noopener">blog.naver.com/omyman</a><br>생각탐험대 시즌2 2화 부록 · 인터넷 없이 동작 · 입력한 내용은 밖으로 보내지 않아요</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800);}
+let touched=false;document.addEventListener('pointerdown',()=>{touched=true;},{once:true,capture:true});
+const vib=n=>{if(!touched)return;try{navigator.vibrate&&navigator.vibrate(n);}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function prep(cv,ratio){const dpr=Math.min(2,window.devicePixelRatio||1),w=cv.clientWidth||320,h=Math.round(w*ratio);cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return{c,w,h};}
+const F='-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+function T(c,s,x,y,col,size,al,wt){c.fillStyle=col;c.font=`${wt||700} ${size}px ${F}`;c.textAlign=al||'center';c.textBaseline='middle';c.fillText(s,x,y);}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function wrap(c,s,maxW){const out=[];let cur='';for(const ch of s){if(c.measureText(cur+ch).width>maxW&&cur){out.push(cur);cur=ch;}else cur+=ch;}if(cur)out.push(cur);return out;}
+function saveCanvas(cv,name){try{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=name;document.body.appendChild(a);a.click();a.remove();toast('그림을 저장했어요!');}catch(e){toast('저장이 안 되면 화면을 길게 눌러 저장해 주세요');}}
+
+function single(sel,attr,fn){$$(sel).forEach(b=>b.onclick=()=>{$$(sel).forEach(x=>x.classList.toggle('on',x===b));vib(8);fn(b.dataset[attr]);});}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+/* 기억 구슬 */
+const OK_='think02.orbs';let orbs=0;try{orbs=+(localStorage.getItem(OK_)||0)||0;}catch(e){}
+function orbDraw(){$('#orbs').innerHTML=orbs?Array.from({length:Math.min(orbs,60)},()=>'<span></span>').join('')+(orbs>60?` <b>+${orbs-60}</b>`:''):'<span class="mini">아직 구슬이 없어요. 짝맞추기나 AI 대결에 도전해 봐요!</span>';}
+function addOrb(n){orbs+=n;try{localStorage.setItem(OK_,String(orbs));}catch(e){}orbDraw();}
+
+/* 인사 */
+const GR=[['파키스탄','앗쌀라무 알라이쿰','السلام علیکم','평화가 함께하기를, 이라는 뜻이에요.'],['필리핀','꾸무스따','Kumusta','잘 지내니? 하고 묻는 인사예요.'],['몽골','사인 바이노','Сайн байна уу','몽골의 안녕하세요예요.']];const grSeen=new Set();
+$('#gr').innerHTML=GR.map((g,i)=>`<button class="pill" data-gr="${i}">${g[0]}</button>`).join('');
+$$('[data-gr]').forEach(b=>b.onclick=()=>{const i=+b.dataset.gr,g=GR[i];grSeen.add(i);b.classList.add('on');vib(10);$('#grMsg').innerHTML=`<div class="gbig"><div class="mini">${g[0]}</div><div class="n">${g[1]}</div><div class="s">${g[2]}</div><div class="mini">${g[3]}</div></div>${grSeen.size===3?'<div class="res g">🎉 세 나라 인사를 모두 따라 했어요!</div>':''}`;});
+
+/* 뇌 성 */
+const ROOM=[['문','🚪','반짝이는 뇌 모양의 문! 조심조심 열고 들어가요.'],['사령탑','🗼','뇌는 우리 몸의 사령탑! 모든 일을 결정하고 명령해요.'],['기억 저장고','🔮','반짝이는 구슬 하나하나가 우리의 소중한 기억이에요. 사과를 먹은 기억, 친구와 웃었던 기억!'],['생각하는 방','💡','생각하고 궁리하는 일도 뇌 성에서 해요.'],['움직이는 방','🏃','손발을 움직이라는 명령도 뇌 성에서 내려요.']];let open_=false,rSel=-1;
+const RP=[[.5,.83],[.5,.22],[.25,.5],[.75,.5],[.5,.55]];
+function bcDraw(){const{c,w,h}=prep($('#bcCv'),.9);const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#ece4ff');g.addColorStop(1,'#fff1e4');c.fillStyle=g;rr(c,0,0,w,h,18);c.fill();
+  c.fillStyle='#ffd9e3';c.strokeStyle='#ff8fab';c.lineWidth=5;c.beginPath();c.ellipse(w*.5,h*.48,w*.4,h*.33,0,0,7);c.fill();c.stroke();
+  c.strokeStyle='#ffb3c6';c.lineWidth=4;for(let k=0;k<6;k++){c.beginPath();const x=w*(.2+k*.12);c.moveTo(x,h*.25);c.bezierCurveTo(x+w*.06,h*.35,x-w*.06,h*.5,x+w*.03,h*.7);c.stroke();}
+  c.strokeStyle='#ff8fab';c.lineWidth=3;c.beginPath();c.moveTo(w*.5,h*.16);c.lineTo(w*.5,h*.8);c.stroke();
+  ROOM.forEach((r,i)=>{if(i>0&&!open_)return;const[x,y]=RP[i],rad=w*(i===rSel?.1:.085);c.fillStyle='#fff';c.beginPath();c.arc(w*x,h*y,rad,0,7);c.fill();c.strokeStyle=i===rSel?'#5b3fb3':'#b59cff';c.lineWidth=i===rSel?5:3;c.stroke();T(c,r[1],w*x,h*y-2,'#000',rad*.95,'center',400);T(c,r[0],w*x,h*y+rad+12,'#3b3350',Math.max(12,w*.034),'center',800);});
+  if(!open_)T(c,'문을 눌러 보세요',w/2,h*.48,'#5b3fb3',Math.max(16,w*.05),'center',900);else T(c,'뇌 성',w/2,h*.07,'#5b3fb3',Math.max(16,w*.05),'center',900);
+  $('#bcMsg').innerHTML=rSel<0?'':`<div class="res g">${ROOM[rSel][1]} <b>${ROOM[rSel][0]}</b> — ${ROOM[rSel][2]}</div>`;}
+$('#bcCv').addEventListener('pointerdown',e=>{const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;let best=-1,bd=.13;RP.forEach((p,i)=>{if(i>0&&!open_)return;const d=Math.hypot(x-p[0],(y-p[1])*.9);if(d<bd){bd=d;best=i;}});if(best===0&&!open_){open_=true;toast('짜잔! 뇌 성에 들어왔어요');}if(best>=0){rSel=best;bcDraw();vib(15);}});
+
+/* 짝맞추기 */
+const SETS={pic:['🍎','⭐','🚗','☂️','🦋','🐱','🌈','🎈'],num:null,word:['사과','별','자동차','우산','나비','고양이','무지개','풍선']};let lv='pic',deck=[],flip=[],found=new Set(),tries=0,lock=false;
+function mgNew(){let items;if(lv==='num'){const s=new Set();while(s.size<8)s.add(10+Math.floor(Math.random()*90));items=[...s].map(String);}else items=SETS[lv];
+  const n=lv==='pic'?6:8;const pick=shuffle(items.slice()).slice(0,n);deck=shuffle(pick.concat(pick).map((v,i)=>({v,id:i})));flip=[];found=new Set();tries=0;lock=false;mgDraw();$('#mgMsg').innerHTML='';}
+function mgDraw(){const cols=lv==='pic'?3:4;$('#mg').style.gridTemplateColumns=`repeat(${cols},1fr)`;$('#mg').innerHTML=deck.map((d,i)=>{const up=flip.includes(i)||found.has(d.v);return`<button data-i="${i}" class="${found.has(d.v)?'ok':up?'up':''} ${lv==='word'?'word':''}" aria-label="카드">${up?d.v:'?'}</button>`;}).join('');
+  $('#mgStat').textContent=`찾은 짝 ${found.size} / ${deck.length/2} · 뒤집은 횟수 ${tries}`;$$('#mg button').forEach(b=>b.onclick=()=>mgTap(+b.dataset.i));}
+function mgTap(i){if(lock||flip.includes(i)||found.has(deck[i].v))return;flip.push(i);vib(8);mgDraw();if(flip.length<2)return;tries++;const[a,b]=flip;
+  if(deck[a].v===deck[b].v){found.add(deck[a].v);flip=[];vib([30,40,60]);addOrb(1);mgDraw();$('#mgMsg').innerHTML='<div class="res g big" style="text-align:center">기억 성공! ✨</div>';
+    if(found.size===deck.length/2){$('#mgMsg').innerHTML=`<div class="res g big" style="text-align:center">🎉 모두 찾았어요! ${tries}번 만에 성공</div><p class="note">기억 저장고에 구슬이 ${deck.length/2}개 생겼어요. 친구와 한 팀이 되어 다시 도전해 봐요!</p>`;}}
+  else{lock=true;setTimeout(()=>{flip=[];lock=false;mgDraw();},900);$('#mgMsg').innerHTML='<div class="res y">앗, 짝이 아니에요. 어디에 무엇이 있었는지 기억해 둬요!</div>';}}
+single('[data-lv]','lv',v=>{lv=v;mgNew();});$('#mgNew').onclick=mgNew;
+
+/* 다섯 단어 */
+const BOOK=['사과','별','자동차','우산','나비'],POOL=['사과','별','자동차','우산','나비','고양이','무지개','풍선','기차','꽃','연필','달','물고기','모자','시계','구름','공룡','딸기'];let ws='book',sec=5,cur=[],ans=[],tm=null;
+single('[data-ws]','ws',v=>{ws=v;});single('[data-sec]','sec',v=>{sec=+v;});
+$('#wsGo').onclick=()=>{clearInterval(tm);cur=ws==='book'?BOOK.slice():shuffle(POOL.slice()).slice(0,5);$('#wsSay1').textContent=cur.join(', ');ans=[];let left=sec;
+  const show=()=>{$('#wsStage').innerHTML=`<div class="gbig"><div class="mini">순서대로 외워요! ${left}초</div><div class="wds">${cur.map((w,i)=>`<span>${i+1}. ${w}</span>`).join('')}</div></div>`;};show();vib(10);
+  tm=setInterval(()=>{left--;if(left>0)show();else{clearInterval(tm);ask();}},1000);};
+function ask(){const opts=shuffle(cur.concat(shuffle(POOL.filter(p=>!cur.includes(p))).slice(0,3)));
+  $('#wsStage').innerHTML=`<div class="say">단어가 사라졌어요! <b>순서대로</b>눌러 봐요. (${ans.length}/5)</div><div class="wds" id="pick">${opts.map(o=>`<button class="pill" data-w="${o}">${o}</button>`).join('')}</div><div class="chain"><div>내 답: <b>${ans.join(' → ')||'…'}</b></div></div><div class="row"><button class="btn sec sm" id="undo">하나 지우기</button></div>`;
+  $$('[data-w]').forEach(b=>{if(ans.includes(b.dataset.w))b.disabled=true,b.style.opacity=.35;b.onclick=()=>{ans.push(b.dataset.w);vib(8);ans.length===5?result():ask();};});$('#undo').onclick=()=>{ans.pop();ask();};}
+function result(){const ok=ans.filter((a,i)=>a===cur[i]).length,inc=ans.filter(a=>cur.includes(a)).length;addOrb(ok);
+  $('#wsStage').innerHTML=`<table class="cmp"><tr><th></th><th>🙂 나</th><th>🤖 AI 기억</th></tr>${cur.map((w,i)=>`<tr><td>${i+1}</td><td style="background:${ans[i]===w?'#e7fbf3':'#ffeef3'}">${ans[i]}</td><td>${w}</td></tr>`).join('')}<tr><td><b>점수</b></td><td><b>${ok} / 5</b></td><td><b>5 / 5</b></td></tr></table>
+  <div class="res ${ok>=4?'g':'y'}">${ok===5?'🎉 완벽해요! AI와 무승부!':ok>=3?`순서까지 ${ok}개, 단어만 보면 ${inc}개 기억했어요!`:`단어는 ${inc}개 기억했어요. 이야기 만들기 비법으로 다시 도전해 봐요!`}<br><span class="mini">AI는 글자로 저장해서 순서대로 척척 말해요. 하지만 대화가 끝나면 잊기도 하고, 가끔 틀리게 말하기도 해요. 사람은 마음과 이야기로 오래 기억할 수 있어요.</span></div>
+  <div class="row" style="margin-top:8px"><button class="btn sec sm" id="aiForget">🤖 대화를 끝내면?</button></div><div id="aiF"></div>`;
+  $('#aiForget').onclick=()=>{$('#aiF').innerHTML='<div class="res y">🤖 "새 대화를 시작했어요. 어떤 단어 말인가요?" — 대화가 끝나면 AI는 방금 단어를 잊어버리기도 해요. 그런데 나는 아직 기억하고 있죠?</div>';vib(10);};}
+
+/* 비법 */
+const TIP=[['🔁','여러 번 반복하기','사과, 별, 자동차, 우산, 나비… 소리 내어 세 번 말해 봐요. 여러 번 꺼내 쓸수록 기억 구슬이 단단해져요.'],['📖','단어를 이어서 이야기 만들기','"사과를 든 별님이 자동차를 타고 가다가, 우산을 쓰고 나비를 만났어!" 이야기로 이으면 순서도 함께 기억돼요.'],['🖼️','머릿속에 그림으로 떠올리기','빨간 사과, 반짝이는 별, 노란 자동차… 눈을 감고 그림처럼 떠올려 봐요. 그림이 선명할수록 오래 남아요.'],['🗣️','친구에게 말로 설명해 주기','내가 기억한 것을 짝꿍에게 설명해 주면, 내 기억도 한 번 더 튼튼해져요.']];
+single('[data-tip]','tip',v=>tipDraw(+v));function tipDraw(i){const t=TIP[i];$('#tipBox').innerHTML=`<div class="gbig"><div style="font-size:2.4rem">${t[0]}</div><div class="big">${t[1]}</div></div><div class="say">${t[2]}</div>`;}
+const SK='think02.story';let stories=[];try{stories=JSON.parse(localStorage.getItem(SK)||'[]');if(!Array.isArray(stories))stories=[];}catch(e){stories=[];}
+function stWords(){const v=$('#stIn').value;$('#stWords').innerHTML=BOOK.map(w=>`<span style="${v.includes(w)?'background:#e7fbf3':''}">${v.includes(w)?'⭐ ':''}${w}</span>`).join('');}
+function stList(){$('#stList').innerHTML=stories.map((s,i)=>`<div>📖 ${esc(s)} <button class="btn sec sm" data-sd="${i}" style="float:right;padding:2px 8px">✕</button></div>`).join('');$$('[data-sd]').forEach(b=>b.onclick=()=>{stories.splice(+b.dataset.sd,1);try{localStorage.setItem(SK,JSON.stringify(stories));}catch(e){}stList();});}
+$('#stIn').oninput=stWords;$('#stAdd').onclick=()=>{const v=$('#stIn').value.trim();if(!v)return;const n=BOOK.filter(w=>v.includes(w)).length;stories.unshift(v);stories=stories.slice(0,20);try{localStorage.setItem(SK,JSON.stringify(stories));}catch(e){}$('#stIn').value='';stWords();stList();
+  $('#stMsg').innerHTML=`<div class="res ${n===5?'g':'y'}">${n===5?'🌟 다섯 단어를 모두 넣은 멋진 이야기예요! 이제 눈 감고 순서대로 말해 볼까요?':`단어 ${n}개가 들어갔어요. 나머지 단어도 넣어 볼까요?`}</div>`;vib(15);};
+
+/* 퀴즈 */
+const QZ=[['우리 몸에서 생각하고 기억하는 일을 하는 곳은?',['심장','뇌','배'],1,'뇌! 우리 몸의 사령탑이에요.'],['기억을 잘하는 방법이 <u>아닌</u> 것은?',['여러 번 반복하기','이야기 만들기','눈 감고 아무것도 안 하기'],2,'눈 감고 아무것도 안 하기! 뇌를 부지런히 쓸 때 기억이 튼튼해져요.'],['사람과 AI의 기억은 무엇이 다를까?',['사람은 마음과 함께 기억하지만, AI는 그렇지 않아요','AI는 절대 틀리지 않아요','사람은 하나도 기억하지 못해요'],0,'사람은 마음과 함께 기억해요. AI도 가끔 잊거나 틀리게 말해요.']];let qi=0,score=0;
+function qzDraw(){if(qi>=QZ.length){$('#qz').innerHTML=`<div class="res g big" style="text-align:center">🎉 ${score} / ${QZ.length} 맞혔어요!</div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn sec" id="qzRe">다시 풀기</button></div>`;$('#qzRe').onclick=()=>{qi=0;score=0;qzDraw();};return;}
+  const q=QZ[qi];$('#qz').innerHTML=`<div class="mini">${['첫','두','세'][qi]} 번째 문제</div><div class="big">${q[0]}</div><div class="opts">${q[1].map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div><div id="qzMsg"></div>`;
+  let done=false;$$('[data-o]').forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=+b.dataset.o===q[2];if(ok)score++;$$('[data-o]').forEach(x=>x.className=+x.dataset.o===q[2]?'right':x===b?'wrong':'');vib(ok?[30,40,60]:80);
+    $('#qzMsg').innerHTML=`<div class="res ${ok?'g':'y'}">${ok?'딩동댕! ':'아쉬워요! '}${q[3]}</div><div class="row" style="margin-top:8px"><button class="btn" id="qzNext">${qi<QZ.length-1?'다음 문제 ▶':'결과 보기'}</button></div>`;$('#qzNext').onclick=()=>{qi++;qzDraw();};});}
+
+function redraw(){if(!$('#tab-t1').hidden)bcDraw();}
+function show(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));['t1','t2','t3','t4'].forEach(k=>$('#tab-'+k).hidden=k!==t);redraw();window.scrollTo(0,0);if(t==='t1')orbDraw();}
+$$('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(redraw,120);});
+orbDraw();mgNew();tipDraw(0);stWords();stList();qzDraw();redraw();
+})();
+</script>
+</body>
+</html>
